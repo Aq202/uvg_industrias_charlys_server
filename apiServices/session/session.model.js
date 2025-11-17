@@ -80,6 +80,7 @@ const authenticate = async ({ email, passwordHash }) => {
       userId, name, lastName, sex, role, clientOrganizationId,
     };
   } catch (ex) {
+    console.log(ex);
     if (ex instanceof CustomError) throw ex;
     throw new CustomError('Error al conectar con la base de datos.', 500);
   }

@@ -20,7 +20,7 @@ const newOrderController = async (req, res) => {
       id, users, detail, total,
     } = await newOrder({ idOrderRequest });
 
-    const emailPromises = users.map(async (user) => {
+    const emailPromises = users[0]?.map(async (user) => {
       const emailSender = new OrderAcceptedEmail({
         addresseeEmail: user.email, name: user.name, idOrderRequest, idOrder: id, detail, total,
       });
@@ -31,6 +31,7 @@ const newOrderController = async (req, res) => {
 
     res.send({ id });
   } catch (ex) {
+    console.log(ex);
     let err = 'Ocurrio un error al generar el pedido.';
     let status = 500;
     if (ex instanceof CustomError) {

@@ -118,6 +118,7 @@ const newOrganizationController = async (req, res) => {
     });
     res.send({ id: organizationId });
   } catch (ex) {
+    console.log(ex);
     let err = 'La información ingresada no es válida al registrar la organización.';
     let status = 500;
     if (ex instanceof CustomError) {

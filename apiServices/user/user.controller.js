@@ -95,7 +95,7 @@ const createOrganizationMemberController = async (req, res) => {
     res.sendStatus(204);
   } catch (ex) {
     await rollback();
-
+    console.log(ex);
     let err = 'Ocurrio un error al crear nuevo usuario.';
     let status = 500;
     if (ex instanceof CustomError) {

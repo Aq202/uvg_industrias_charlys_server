@@ -18,4 +18,8 @@ module.exports = {
   awsBucketAccess: process.env.AWS_BUCKET_ACCESS,
   awsBucketSecret: process.env.AWS_BUCKET_SECRET,
   bucketName: process.env.BUCKET_NAME,
+  mailTrapUser: process.env.MAIL_TRAP_USER,
+  mailTrapPass: process.env.MAIL_TRAP_PASS,
+  mailTrapHost: process.env.MAIL_TRAP_HOST,
+  mailTrapPort: process.env.MAIL_TRAP_PORT,
 };

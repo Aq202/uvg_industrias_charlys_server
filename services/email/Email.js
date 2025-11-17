@@ -3,24 +3,23 @@ import moment from 'moment';
 import 'moment/locale/es.js';
 import config from 'config';
 
-const clientId = config.get('clientId');
-const clientSecret = config.get('clientSecret');
-const refreshToken = config.get('refreshToken');
+const mailTrapHost = config.get('mailTrapHost');
+const mailTrapPort = config.get('mailTrapPort');
+const mailTrapUser = config.get('mailTrapUser');
+const mailTrapPass = config.get('mailTrapPass');
 
 export default class Email {
   constructor({
     addresseeEmail, subject, name, message, attachments,
   }) {
     this._transporter = nodemailer.createTransport({
-      service: 'gmail',
+      host: mailTrapHost,
+      port: mailTrapPort,
       auth: {
-        type: 'OAuth2',
-        user: 'soporte.industrias.charlys@gmail.com',
-        clientId,
-        clientSecret,
-        refreshToken,
-      },
-    });
+        user: mailTrapUser,
+        pass: mailTrapPass
+      }
+  });
 
     this.addresseeEmail = addresseeEmail || '';
     this.subject = subject || 'Industrias Charlys';
