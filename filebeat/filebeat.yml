@@ -1,0 +1,30 @@
+filebeat.inputs:
+  - type: log
+    enabled: true
+    paths:
+      - /logs/api/*.log   # ruta dentro del contenedor
+    json.keys_under_root: true
+    json.add_error_key: true
+    json.overwrite_keys: true
+    processors:
+      - add_host_metadata: {}
+      - add_cloud_metadata: {}
+      - add_docker_metadata: {}
+
+setup.kibana:
+  host: "http://kibana:5601"
+
+setup.template.name: "express-logs"
+setup.template.pattern: "express-logs-*"
+
+output.elasticsearch:
+  hosts: ["http://elasticsearch:9200"]
+  index: "express-logs-%{+yyyy.MM.dd}"
+
+logging.level: info
+logging.to_files: true
+logging.files:
+  path: /var/log/filebeat
+  name: filebeat
+  keepfiles: 7
+  permissions: 0644

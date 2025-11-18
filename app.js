@@ -4,6 +4,8 @@ import cookieParser from 'cookie-parser';
 import { config } from 'dotenv';
 import routes from './routes/index.js';
 import getDirname from './utils/dirname.js';
+import consts from './utils/consts.js';
+import logRequest from './middlewares/logRequest.js';
 
 config(); // hace accesibles las variables de entorno
 
@@ -16,6 +18,14 @@ app.use(cookieParser());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(express.static('./public'));
+app.use(logRequest);
+
+// Ruta de health check
+const { apiPath } = consts;
+app.get(`${apiPath}/health`, (req, res) => {
+  res.status(200).send('OK');
+});
+
 app.use(routes);
 
 process.on('unhandledRejection', (error) => {

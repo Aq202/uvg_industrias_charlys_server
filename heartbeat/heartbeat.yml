@@ -1,0 +1,11 @@
+heartbeat.monitors:
+  - type: http
+    id: api-express
+    name: API Express
+    schedule: '@every 10s'
+    urls: ["http://host.docker.internal:3000/api/health"]
+    check.request:
+      method: GET
+
+output.elasticsearch:
+  hosts: ["http://elasticsearch:9200"]
